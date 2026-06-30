@@ -62,3 +62,21 @@ code, pre, .font-mono {
   background: #004EEB;
   color: #fff;
 }
+
+/* Spotlight cursor-follow glow for cards */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 78, 235, 0.10), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}

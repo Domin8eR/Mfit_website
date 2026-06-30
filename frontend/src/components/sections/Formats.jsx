@@ -4,6 +4,7 @@ import {
   Globe2, Landmark, CreditCard, ShieldCheck, Calculator, Receipt,
 } from "lucide-react";
 import { fadeUp } from "../../lib/motion";
+import SpotlightCard from "../SpotlightCard";
 
 const formats = [
   { icon: FileText, title: "Depository & RTA", count: "8 formats", desc: "All central depository and RTA consolidated statements.", chips: ["NSDL eCAS", "CDSL", "CAMS", "KARVY", "MFCentral"] },
@@ -38,7 +39,7 @@ export default function Formats() {
           {formats.map((f, i) => {
             const Icon = f.icon;
             return (
-              <motion.div
+              <SpotlightCard
                 key={f.title}
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: 0.03 * i }}
@@ -58,7 +59,7 @@ export default function Formats() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </SpotlightCard>
             );
           })}
         </div>

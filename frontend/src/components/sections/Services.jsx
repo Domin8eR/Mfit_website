@@ -1,5 +1,10 @@
 import { motion } from "framer-motion";
 import { fadeUp } from "../../lib/motion";
+import DocumentParseArt from "../illustrations/DocumentParseArt";
+import PortfolioChartArt from "../illustrations/PortfolioChartArt";
+import ReceiptArt from "../illustrations/ReceiptArt";
+import GlobeArt from "../illustrations/GlobeArt";
+import CardsArt from "../illustrations/CardsArt";
 
 const services = [
   {
@@ -13,6 +18,7 @@ const services = [
     ],
     chipsLabel: "Supported Sources",
     chips: ["CAMS", "NSDL", "CDSL", "MFCentral", "KARVY", "HDFC MF", "ICICI Pru", "SBI MF", "35+ AMCs"],
+    Art: DocumentParseArt,
   },
   {
     title: "PMS & Alternative Investments",
@@ -25,6 +31,7 @@ const services = [
     ],
     chipsLabel: "PMS Providers Supported",
     chips: ["Marcellus", "ASK", "Motilal", "WhiteOak", "Unifi", "Helios", "Kotak", "Alchemy", "130+ more"],
+    Art: PortfolioChartArt,
   },
   {
     title: "Contract Notes & Broker Statements",
@@ -37,6 +44,7 @@ const services = [
     ],
     chipsLabel: "Brokers Supported",
     chips: ["Zerodha", "Groww", "ICICI Sec", "Kotak", "HDFC Sec", "Angel One", "Motilal", "Paytm Money", "100+ more"],
+    Art: ReceiptArt,
   },
   {
     title: "International Wealth Statements",
@@ -49,6 +57,7 @@ const services = [
     ],
     chipsLabel: "International Institutions",
     chips: ["Goldman Sachs", "JPMorgan", "UBS", "Morgan Stanley", "DBS", "Julius Baer", "BNY Mellon", "Emirates NBD", "85+ more"],
+    Art: GlobeArt,
   },
   {
     title: "Bank Statements & Credit Cards",
@@ -61,6 +70,7 @@ const services = [
     ],
     chipsLabel: "Banks & Cards",
     chips: ["HDFC Bank", "ICICI Bank", "SBI", "Axis Bank", "Kotak", "Yes Bank", "Amex", "HSBC", "35+ more"],
+    Art: CardsArt,
   },
 ];
 
@@ -79,48 +89,56 @@ export default function Services() {
           </p>
         </motion.div>
 
-        <div className="mt-16 space-y-px bg-zinc-200 border border-zinc-200">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.04 * i }}
-              className="grid lg:grid-cols-12 gap-8 bg-white p-8 sm:p-10 hover:bg-zinc-50 transition-colors"
-              data-testid={`service-${i}`}
-            >
-              <div className="lg:col-span-1 font-mono text-xs text-sapphire">0{i + 1}</div>
-              <div className="lg:col-span-6">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">{s.title}</h3>
-                <p className="mt-4 text-sm text-zinc-600 leading-relaxed">{s.body}</p>
-                <ul className="mt-6 space-y-2.5">
-                  {s.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 text-sm text-zinc-700">
-                      <span className="mt-2 w-1 h-1 rounded-full bg-sapphire shrink-0" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-5 lg:border-l border-zinc-200 lg:pl-8">
-                <p className="text-xs uppercase tracking-[0.18em] text-zinc-500 font-medium">{s.chipsLabel}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {s.chips.map((c) => (
-                    <span
-                      key={c}
-                      className="inline-flex items-center text-xs px-3 py-1.5 bg-zinc-100 text-zinc-800 border border-zinc-200 hover:border-ink transition-colors"
-                    >
-                      {c}
-                    </span>
-                  ))}
+        <div className="mt-16">
+          {services.map((s, i) => {
+            const Art = s.Art;
+            const reversed = i % 2 === 1;
+            return (
+              <motion.div
+                key={s.title}
+                {...fadeUp}
+                className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center py-14 sm:py-16 ${
+                  i > 0 ? "border-t border-zinc-200" : ""
+                }`}
+                data-testid={`service-${i}`}
+              >
+                <div className={reversed ? "lg:order-2" : ""}>
+                  <div className="font-mono text-xs text-sapphire mb-3">0{i + 1}</div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">{s.title}</h3>
+                  <p className="mt-4 text-sm text-zinc-600 leading-relaxed">{s.body}</p>
+                  <ul className="mt-6 space-y-2.5">
+                    {s.bullets.map((b) => (
+                      <li key={b} className="flex gap-3 text-sm text-zinc-700">
+                        <span className="mt-2 w-1 h-1 rounded-full bg-sapphire shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    <p className="text-xs uppercase tracking-[0.18em] text-zinc-500 font-medium">{s.chipsLabel}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {s.chips.map((c) => (
+                        <span
+                          key={c}
+                          className="inline-flex items-center text-xs px-3 py-1.5 bg-zinc-100 text-zinc-800 border border-zinc-200 hover:border-ink transition-colors"
+                        >
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+                <div className={reversed ? "lg:order-1" : ""}>
+                  <Art />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         <motion.div
           {...fadeUp}
-          className="mt-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-zinc-200 bg-white p-8"
+          className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-zinc-200 bg-white p-8"
           data-testid="services-format-cta"
         >
           <div>

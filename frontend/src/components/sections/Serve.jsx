@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { Building2, Code2, BarChart3, Upload, Search, Sparkles, Download } from "lucide-react";
 import { fadeUp } from "../../lib/motion";
+import SpotlightCard from "../SpotlightCard";
+import DashboardArt from "../illustrations/DashboardArt";
+import ApiTerminalArt from "../illustrations/ApiTerminalArt";
+import ChecklistArt from "../illustrations/ChecklistArt";
 
 const audiences = [
   {
@@ -13,6 +17,7 @@ const audiences = [
       "International custodian statements (85+ banks globally)",
       "Ready-made Excel reports for client presentations",
     ],
+    Art: DashboardArt,
   },
   {
     icon: Code2,
@@ -24,6 +29,7 @@ const audiences = [
       "Automatic enrichment with ISIN, NAV, and fund master data",
       "New formats added continuously",
     ],
+    Art: ApiTerminalArt,
   },
   {
     icon: BarChart3,
@@ -35,6 +41,7 @@ const audiences = [
       "Brokerage rate structure parsing",
       "Automated transaction categorisation",
     ],
+    Art: ChecklistArt,
   },
 ];
 
@@ -61,28 +68,36 @@ export default function Serve() {
             </p>
           </motion.div>
 
-          <div className="mt-14 grid md:grid-cols-3 gap-px bg-zinc-200 border border-zinc-200">
+          <div className="mt-16">
             {audiences.map((a, i) => {
               const Icon = a.icon;
+              const Art = a.Art;
+              const reversed = i % 2 === 1;
               return (
                 <motion.div
                   key={a.title}
                   {...fadeUp}
-                  transition={{ ...fadeUp.transition, delay: i * 0.08 }}
-                  className="bg-white p-8 hover-lift hover:bg-zinc-50"
+                  className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center py-14 sm:py-16 ${
+                    i > 0 ? "border-t border-zinc-200" : ""
+                  }`}
                   data-testid={`audience-card-${i}`}
                 >
-                  <Icon size={28} className="text-sapphire" strokeWidth={1.5} />
-                  <h3 className="font-display mt-6 text-xl font-bold text-ink tracking-tight">{a.title}</h3>
-                  <p className="mt-3 text-sm text-zinc-600 leading-relaxed">{a.desc}</p>
-                  <ul className="mt-6 space-y-2.5">
-                    {a.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-sm text-zinc-700">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sapphire flex-shrink-0" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className={reversed ? "lg:order-2" : ""}>
+                    <Icon size={28} className="text-sapphire" strokeWidth={1.5} />
+                    <h3 className="font-display mt-6 text-2xl sm:text-3xl font-bold text-ink tracking-tight">{a.title}</h3>
+                    <p className="mt-3 text-sm text-zinc-600 leading-relaxed">{a.desc}</p>
+                    <ul className="mt-6 space-y-2.5">
+                      {a.bullets.map((b) => (
+                        <li key={b} className="flex gap-3 text-sm text-zinc-700">
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sapphire shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={reversed ? "lg:order-1" : ""}>
+                    <Art />
+                  </div>
                 </motion.div>
               );
             })}
@@ -102,24 +117,50 @@ export default function Serve() {
             </p>
           </motion.div>
 
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200">
-            {steps.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <motion.div
-                  key={s.n}
-                  {...fadeUp}
-                  transition={{ ...fadeUp.transition, delay: i * 0.08 }}
-                  className="bg-white p-8 relative hover-lift"
-                  data-testid={`step-${s.n}`}
-                >
-                  <div className="font-mono text-xs text-zinc-400">{s.n}</div>
-                  <Icon size={22} className="text-ink mt-4" strokeWidth={1.5} />
-                  <h3 className="font-display mt-4 text-lg font-bold text-ink">{s.title}</h3>
-                  <p className="mt-2 text-sm text-zinc-600 leading-relaxed">{s.desc}</p>
-                </motion.div>
-              );
-            })}
+          <div className="mt-14">
+            {/* Animated connector track (desktop only) */}
+            <div className="hidden lg:grid grid-cols-4 relative h-6 mb-0">
+              <div className="absolute top-1/2 left-0 right-0 h-px bg-zinc-200 -translate-y-1/2" />
+              <motion.div
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: "left" }}
+                className="absolute top-1/2 left-0 right-0 h-px bg-sapphire -translate-y-1/2"
+              />
+              {steps.map((s, i) => (
+                <div key={s.n} className="flex justify-center relative z-10">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ delay: 0.15 + i * 0.32, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-2.5 h-2.5 rounded-full bg-sapphire ring-4 ring-zinc-50"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200">
+              {steps.map((s, i) => {
+                const Icon = s.icon;
+                return (
+                  <SpotlightCard
+                    key={s.n}
+                    {...fadeUp}
+                    transition={{ ...fadeUp.transition, delay: i * 0.08 }}
+                    className="bg-white p-8 relative hover-lift"
+                    data-testid={`step-${s.n}`}
+                  >
+                    <div className="font-mono text-xs text-zinc-400">{s.n}</div>
+                    <Icon size={22} className="text-ink mt-4" strokeWidth={1.5} />
+                    <h3 className="font-display mt-4 text-lg font-bold text-ink">{s.title}</h3>
+                    <p className="mt-2 text-sm text-zinc-600 leading-relaxed">{s.desc}</p>
+                  </SpotlightCard>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
