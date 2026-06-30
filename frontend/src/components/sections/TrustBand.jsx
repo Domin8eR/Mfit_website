@@ -2,10 +2,38 @@ import { motion } from "framer-motion";
 import { fadeUp } from "../../lib/motion";
 import CountUp from "../CountUp";
 
+import anandRathiLogo from "../../assets/logos/anand-rathi.png";
+import barclaysLogo from "../../assets/logos/barclays.png";
+import tataCapitalLogo from "../../assets/logos/tata-capital.png";
+import godrejCapitalLogo from "../../assets/logos/godrej-capital.png";
+import yesBankLogo from "../../assets/logos/yes-bank.png";
+import angelWealthLogo from "../../assets/logos/angel-wealth.png";
+import clientAssociatesLogo from "../../assets/logos/client-associates.png";
+import kotakBankLogo from "../../assets/logos/kotak-bank.png";
+import fisdomLogo from "../../assets/logos/fisdom.png";
+import avendusLogo from "../../assets/logos/avendus.png";
+import assetVantageLogo from "../../assets/logos/asset-vantage.png";
+import waterfieldAdvisorsLogo from "../../assets/logos/waterfield-advisors.png";
+import sanctumWealthLogo from "../../assets/logos/sanctum-wealth.png";
+import centrumLogo from "../../assets/logos/centrum.png";
+import incredLogo from "../../assets/logos/incred.png";
+
 const clients = [
-  "Anand Rathi", "Barclays", "Tata Capital", "Godrej Capital", "Yes bank", "Angel Wealth", "Client Associates",
-  "Kotak Bank", "Fisdom", "Avendus", "Asset Vantage", "Waterfield Advisors", "Sanctum Wealth",
-  "Centrum", "Incred",
+  { name: "Anand Rathi", logo: anandRathiLogo },
+  { name: "Barclays", logo: barclaysLogo },
+  { name: "Tata Capital", logo: tataCapitalLogo },
+  { name: "Godrej Capital", logo: godrejCapitalLogo },
+  { name: "Yes Bank", logo: yesBankLogo },
+  { name: "Angel Wealth", logo: angelWealthLogo },
+  { name: "Client Associates", logo: clientAssociatesLogo },
+  { name: "Kotak Bank", logo: kotakBankLogo },
+  { name: "Fisdom", logo: fisdomLogo },
+  { name: "Avendus", logo: avendusLogo },
+  { name: "Asset Vantage", logo: assetVantageLogo },
+  { name: "Waterfield Advisors", logo: waterfieldAdvisorsLogo },
+  { name: "Sanctum Wealth", logo: sanctumWealthLogo },
+  { name: "Centrum", logo: centrumLogo },
+  { name: "Incred", logo: incredLogo },
 ];
 
 const stats = [
@@ -14,12 +42,6 @@ const stats = [
   { value: "99.9%", label: "Parsing Accuracy" },
   { value: "1,000+", label: "Supported Formats" },
 ];
-
-function getInitials(name) {
-  const words = name.trim().split(/\s+/);
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[1][0]).toUpperCase();
-}
 
 export default function TrustBand() {
   return (
@@ -37,11 +59,11 @@ export default function TrustBand() {
           <div className="flex animate-marquee whitespace-nowrap">
             {[...clients, ...clients, ...clients].map((c, i) => (
               <span key={i} className="inline-flex flex-col items-center gap-2.5 mx-10 group">
-                <span className="w-10 h-10 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-500 flex items-center justify-center font-display font-bold text-xs group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors">
-                  {getInitials(c)}
+                <span className="h-10 w-28 flex items-center justify-center grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+                  <img src={c.logo} alt={c.name} className="max-h-10 max-w-28 object-contain" />
                 </span>
                 <span className="font-display text-sm sm:text-base font-semibold text-zinc-400 group-hover:text-ink transition-colors">
-                  {c}
+                  {c.name}
                 </span>
               </span>
             ))}
